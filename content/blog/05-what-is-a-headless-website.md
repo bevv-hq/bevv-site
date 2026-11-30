@@ -1,8 +1,8 @@
 ---
 title: "What Is a Headless Website, and Does Your Brewery Need One?"
 slug: what-is-a-headless-website-brewery
-meta_title: "What Is a Headless Website? A Plain-English Guide for Breweries | BEVV"
-meta_description: "Headless websites explained in plain English for breweries, taprooms and pubs. What it means, what it's good for, what it costs, and why most independents don't need one."
+meta_title: "What Is a Headless Website? A Guide for Breweries | BEVV"
+meta_description: "Headless websites explained in plain English for breweries, taprooms and pubs: what it means, what it costs, and why most independents don't need one."
 target_keyword: headless website for breweries
 date: "2026-10-09"
 ---

@@ -3,7 +3,7 @@ import type { Service } from "./types";
 export const digitalMarketing: Service = {
   slug: "digital-marketing",
   title: "Digital Marketing",
-  metaTitle: "Digital Marketing for Breweries, Taprooms and Pubs | SEO, PPC & Email",
+  metaTitle: "Digital Marketing for Pubs, Taprooms & Breweries | BEVV",
   metaDescription:
     "Digital marketing for breweries, taprooms and pubs. Local SEO, paid search, AI search optimisation, email, social and clear reporting that shows what's working.",
   shortDescription:

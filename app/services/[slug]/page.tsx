@@ -99,6 +99,11 @@ export default async function ServicePage({
           </div>
 
           <div className="max-w-xl">
+            {service.introHeading && (
+              <h2 className="mb-5 font-display text-3xl tracking-wide text-ink sm:text-4xl">
+                {service.introHeading}
+              </h2>
+            )}
             <div className="space-y-5 text-ink/70">
               <LinkedParagraphs
                 paragraphs={service.contentIntro ?? service.longDescription.split("\n\n")}

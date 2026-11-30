@@ -1,7 +1,7 @@
 ---
 title: "Will ChatGPT Recommend Your Pub? How AI Search Picks Venues"
 slug: will-chatgpt-recommend-your-pub
-meta_title: "Will ChatGPT Recommend Your Pub? AI Search for Hospitality | BEVV"
+meta_title: "Will ChatGPT Recommend Your Pub? AI Search Guide | BEVV"
 meta_description: "More drinkers are asking ChatGPT, Gemini and Google's AI Overviews where to go. Here's how AI picks pubs, taprooms and breweries, and how to be one of them."
 target_keyword: chatgpt recommend pub
 date: "2026-10-09"

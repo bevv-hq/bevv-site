@@ -1,4 +1,5 @@
 import Link from "next/link";
+import LinkedParagraphs from "@/components/LinkedParagraphs";
 import type { LandingItem } from "@/lib/landing-pages";
 
 const linkClass =
@@ -12,7 +13,9 @@ export default function LandingItemList({ items }: { items: LandingItem[] }) {
           <h3 className="font-display text-2xl tracking-wide text-ink sm:text-3xl">
             {item.title}
           </h3>
-          <p className="mt-3 max-w-2xl text-muted">{item.text}</p>
+          <div className="mt-3 max-w-2xl text-muted">
+            <LinkedParagraphs paragraphs={[item.text]} links={item.textLinks} />
+          </div>
           {item.link && (
             <Link href={item.link.href} className={`${linkClass} mt-4 inline-block`}>
               {item.link.label} &rarr;

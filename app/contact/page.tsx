@@ -7,9 +7,9 @@ import JsonLd from "@/components/JsonLd";
 import { faqJsonLd } from "@/lib/jsonld";
 
 export const metadata = pageMetadata({
-  title: "Contact BEVV | Get in Touch | Websites & Marketing for Breweries and Pubs",
+  title: "Contact BEVV | Free Pub & Brewery Website Health Check",
   description:
-    "Get in touch with BEVV about your brewery, taproom or pub's website, marketing or AI search. The first pint's on us: a free 30-minute intro call and health check.",
+    "Talk to BEVV about your pub, taproom or brewery website, marketing or AI search. The first pint's on us: a free 30-minute call and health check.",
   path: "/contact",
 });
 

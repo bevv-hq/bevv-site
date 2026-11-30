@@ -14,7 +14,7 @@ const links = [
   { href: "/about", label: "Why BEVV" },
 ];
 
-type NavLink = { href: string; label: string };
+type NavLink = { href: string; label: string; children?: { href: string; label: string }[] };
 
 function subscribeNoop() {
   return () => {};
@@ -132,9 +132,9 @@ export default function Nav({ serviceLinks }: { serviceLinks: NavLink[] }) {
 
             <nav
               aria-label="Primary"
-              className="flex flex-1 flex-col items-start justify-center gap-3 overflow-y-auto px-8 pb-24 2xl:px-16"
+              className="flex min-h-0 flex-1 flex-col items-start gap-3 overflow-y-auto px-8 pb-24 2xl:px-16"
             >
-              <ul key={open ? "open" : "closed"} className="flex flex-col gap-3">
+              <ul key={open ? "open" : "closed"} className="my-auto flex shrink-0 flex-col gap-3">
                 {links.map((link, index) => {
                   const hasChildren = link.href === "/services";
                   const animation = open
@@ -200,7 +200,7 @@ export default function Nav({ serviceLinks }: { serviceLinks: NavLink[] }) {
                           }`}
                         >
                           <ul className="overflow-hidden">
-                            {[{ href: "/services", label: "Overview" }, ...serviceLinks].map(
+                            {([{ href: "/services", label: "Overview" }, ...serviceLinks] as NavLink[]).map(
                               (child) => (
                                 <li key={child.href} className="pt-3 first:pt-4">
                                   <Link
@@ -213,6 +213,24 @@ export default function Nav({ serviceLinks }: { serviceLinks: NavLink[] }) {
                                   >
                                     {child.label}
                                   </Link>
+                                  {child.children && (
+                                    <ul className="mt-2 flex flex-col gap-1 border-l border-paper/20 pl-4">
+                                      {child.children.map((page) => (
+                                        <li key={page.href}>
+                                          <Link
+                                            href={page.href}
+                                            onClick={() => {
+                                              setOpen(false);
+                                              setServicesOpen(false);
+                                            }}
+                                            className="font-sans text-sm text-paper/70 transition-colors hover:text-accent sm:text-base"
+                                          >
+                                            {page.label}
+                                          </Link>
+                                        </li>
+                                      ))}
+                                    </ul>
+                                  )}
                                 </li>
                               ),
                             )}

@@ -1,7 +1,7 @@
 ---
 title: "Shopify vs WordPress for Breweries: Which One Actually Suits You?"
 slug: shopify-vs-wordpress-for-breweries
-meta_title: "Shopify vs WordPress for Breweries & Pubs (2026 Guide) | BEVV"
+meta_title: "Shopify vs WordPress for Breweries & Pubs | BEVV"
 meta_description: "Shopify or WordPress for your brewery or pub website? An honest UK comparison of costs, fees, webshops, beer clubs and storytelling, from people who build both."
 target_keyword: shopify vs wordpress for breweries
 date: "2026-10-09"

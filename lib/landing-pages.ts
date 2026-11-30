@@ -4,9 +4,15 @@ export type LandingItem = {
   title: string;
   text: string;
   link?: LandingLink;
+  // Phrases inside `text` that link out
+  textLinks?: PhraseLink[];
 };
 
-export type LandingFaq = { question: string; answer: string };
+export type PhraseLink = { phrase: string; href: string };
+
+export type LandingFaq = { question: string; answer: string; links?: PhraseLink[] };
+
+export type LandingBullet = { lead?: string; text: string };
 
 export type LandingPage = {
   slug: string;
@@ -16,13 +22,24 @@ export type LandingPage = {
   h1: string;
   metaTitle: string;
   metaDescription: string;
+  // schema.org serviceType, when it should differ from the H1
+  serviceType?: string;
   hook: string;
+  // Primary hero button, defaults to "Start with a free chat" -> /contact
+  cta?: LandingLink;
   intro: string[];
-  needs: { title: string; intro: string; items: LandingItem[] };
-  build: { title: string; intro: string; items: LandingItem[] };
+  needs: { title: string; intro?: string; items: LandingItem[] };
+  build: { title: string; intro?: string; items?: LandingItem[]; bullets?: LandingBullet[] };
+  audience?: { title: string; bullets: LandingBullet[] };
   platforms?: { title: string; paragraphs: string[]; links: LandingLink[] };
-  proof: { text: string; points: string[]; note?: string };
-  pricing: { title: string; paragraphs: string[]; link: LandingLink };
+  proof?: { text: string; points: string[]; note?: string };
+  // Overrides the shared "How it works" steps
+  steps?: { number: string; title: string; text: string }[];
+  pricing?: { title: string; paragraphs: string[]; link: LandingLink };
+  // Closing call to action shown under the FAQs
+  closing?: { title: string; text: string; cta: LandingLink; outro?: string; outroLinks?: PhraseLink[] };
+  // Extra cross-links listed under Further reading
+  alsoSee?: { question: string; link: LandingLink }[];
   faqs: LandingFaq[];
   furtherReading: string[];
   sibling: { question: string; text: string; link: LandingLink };
@@ -162,6 +179,22 @@ export const pubWebsiteDesign: LandingPage = {
     "pub-near-me-local-seo-guide",
     "squarespace-wix-or-custom-pub-website",
   ],
+  alsoSee: [
+    {
+      question: "Food-led pub?",
+      link: {
+        href: "/services/web-development/restaurant-website-design",
+        label: "See gastropub & restaurant website design",
+      },
+    },
+    {
+      question: "Pub with rooms?",
+      link: {
+        href: "/services/web-development/hotel-website-design",
+        label: "See inn & small hotel website design",
+      },
+    },
+  ],
   sibling: {
     question: "Running a brewery or taproom?",
     text: "Breweries have a different set of jobs to do: telling the story, selling the beer and filling the taproom.",
@@ -180,7 +213,7 @@ export const breweryWebsiteDesign: LandingPage = {
   slug: "brewery-website-design",
   indexable: true,
   h1: "Brewery Website Design",
-  metaTitle: "Brewery Website Design | Webshops, Taprooms & Beer Clubs | BEVV",
+  metaTitle: "Brewery Website Design | Webshops & Beer Clubs | BEVV",
   metaDescription:
     "Brewery website design for craft and independent brewers. Webshops, taproom pages and beer clubs, with age checks and mixed cases done properly.",
   hook: "A brewery site has three jobs: tell the story, sell the beer and fill the taproom.",
@@ -325,4 +358,276 @@ export const breweryWebsiteDesign: LandingPage = {
   },
 };
 
-export const landingPages: LandingPage[] = [pubWebsiteDesign, breweryWebsiteDesign];
+const bellAndBearOutro = {
+  outro:
+    "See how we rebuilt The Bell & Bear's website, or what a hospitality website should cost.",
+  outroLinks: [
+    { phrase: "The Bell & Bear's website", href: "/work/the-bell-and-bear" },
+    { phrase: "a hospitality website should cost", href: "/blog/what-should-a-pub-website-cost" },
+  ],
+};
+
+const healthCheckHref = "/contact?enquiry=website-score";
+
+export const restaurantWebsiteDesign: LandingPage = {
+  slug: "restaurant-website-design",
+  indexable: true,
+  h1: "Gastropub & Restaurant Website Design",
+  metaTitle: "Gastropub & Restaurant Website Design | BEVV",
+  metaDescription:
+    "Websites for gastropubs and independent restaurants: menus that load on a phone, table booking, events and local SEO, built by hospitality specialists.",
+  serviceType: "Restaurant website design",
+  hook: "Websites for gastropubs, food-led pubs and independent restaurants: menus people can read on a phone, a booking button that's always in reach, and a site your team can actually keep up to date.",
+  cta: { href: healthCheckHref, label: "Book a free 30-minute health check" },
+  intro: [
+    "Most restaurant website design starts with a template and a hero photo. Ours starts with the questions your customers ask before they book: what's on the menu tonight, can I get a table for six on Saturday, do you do gluten-free, and is there parking?",
+    "BEVV builds websites for hospitality, and that's all we do. We started with pubs, taprooms and breweries, so we know what a food-led pub needs: the bar and the dining room side by side, a Sunday roast that sells out, specials that change daily, and a kitchen that closes before the bar does. The same thinking works for independent restaurants that want a site that fills tables, not just one that looks nice.",
+  ],
+  needs: {
+    title: "What a gastropub or restaurant website needs",
+    items: [
+      {
+        title: "Menus that work on a phone",
+        text: "Your menu is the most visited page on your site. It should be a real web page, not a PDF: quick to load, easy to read on a phone, with prices, allergen and dietary labels, and sections your team can update in a minute.",
+        link: {
+          href: "/blog/pdf-menu-costing-you-customers",
+          label: "Why PDF menus cost you customers",
+        },
+      },
+      {
+        title: "Booking that's always one tap away",
+        text: "A \"Book a table\" button at the top of every page, connected to the booking system you already use. We embed it so it doesn't slow the site down, and keep a phone number in view for people who'd rather ring.",
+      },
+      {
+        title: "Opening hours and kitchen times",
+        text: "Bar hours, kitchen hours and holiday changes, on the homepage. Food-led venues lose more covers to unclear kitchen times than almost anything else.",
+      },
+      {
+        title: "Specials, events and set menus",
+        text: "Tasting menus, Sunday lunch, wine dinners, Christmas and Mother's Day: each one gets a page that can be shared, booked and found in search.",
+      },
+      {
+        title: "Private dining and functions",
+        text: "Capacity, sample menus, photos and a simple enquiry form, so group bookings come to you rather than a booking platform that takes a cut.",
+      },
+      {
+        title: "Getting found",
+        text: "Local SEO and structured data that tell Google and AI tools what you are, where you are and when you're open, so you show up for \"restaurants near me\", \"Sunday lunch in [town]\" and the questions people now ask ChatGPT. Pairs naturally with our pub and hospitality marketing and AI search work.",
+        textLinks: [
+          { phrase: "pub and hospitality marketing", href: "/services/digital-marketing/pub-marketing" },
+          { phrase: "AI search", href: "/services/geo-for-hospitality/ai-search-for-pubs" },
+        ],
+      },
+    ],
+  },
+  build: {
+    title: "What we build",
+    bullets: [
+      { lead: "A custom design", text: "that feels like your place, not a template." },
+      { lead: "Menus, specials and events your team can edit", text: "from a phone, without breaking the layout." },
+      { lead: "Booking integration", text: "with your existing system, loaded so it doesn't slow the site down." },
+      { lead: "Structured data", text: "for restaurants and pubs, including opening hours and menus." },
+      { lead: "A fast, mobile-first build.", text: "Most of your visitors are on a phone, often outside." },
+      { lead: "Training and support after launch,", text: "so the site stays accurate." },
+    ],
+  },
+  audience: {
+    title: "Who it's for",
+    bullets: [
+      { lead: "Gastropubs and food-led pubs", text: "where the dining room does most of the trade." },
+      { lead: "Independent restaurants", text: "that want a site built around bookings and menus." },
+      { lead: "Pubs with a restaurant", text: "that need the bar and the dining room on one site without confusing anyone." },
+      { lead: "Small groups", text: "of two or three venues that each need a clear local page." },
+    ],
+  },
+  steps: [
+    { number: "01", title: "The first pint", text: "A free 30-minute call and a health check of your website, menus, booking flow and Google profile." },
+    { number: "02", title: "The recipe", text: "A clear plan and quote, built around how you take bookings." },
+    { number: "03", title: "The brew", text: "Design and build, with your menus and booking set up properly." },
+    { number: "04", title: "On tap", text: "Launch, training and ongoing support if you want it." },
+  ],
+  faqs: [
+    {
+      question: "How much does a restaurant website cost?",
+      answer:
+        "It depends on what it needs to do. As a rough guide, a custom site from a specialist usually costs a few thousand pounds, and more for bigger builds or online ordering. We give you a clear quote after a free health check. (More in what a pub website should cost.)",
+      links: [{ phrase: "what a pub website should cost", href: "/blog/what-should-a-pub-website-cost" }],
+    },
+    {
+      question: "Can you connect our table booking system?",
+      answer:
+        "Yes. We work with the booking system you already use and embed it so it's quick to reach and doesn't slow the site down. If you're choosing a new one, we'll talk you through the options.",
+    },
+    {
+      question: "Can our team update the menu themselves?",
+      answer:
+        "Yes. Menus, specials and events are set up so your team can change them from a phone in a minute, without touching the design.",
+    },
+    {
+      question: "Do you only work with pubs?",
+      answer:
+        "We specialise in hospitality. Most of our work is with pubs, taprooms and breweries, and we also build for gastropubs, inns and independent restaurants that need the same things: menus, bookings, events and getting found locally.",
+    },
+    {
+      question: "Do you do restaurant SEO and marketing too?",
+      answer:
+        "Yes. Local SEO, Google Business Profile, social media, email and AI search are all part of our hospitality marketing.",
+      links: [{ phrase: "hospitality marketing", href: "/services/digital-marketing/pub-marketing" }],
+    },
+  ],
+  closing: {
+    title: "Ready to fill more tables?",
+    text: "Start with a free 30-minute health check. The first pint's on us.",
+    cta: { href: healthCheckHref, label: "Get in touch" },
+    ...bellAndBearOutro,
+  },
+  furtherReading: [
+    "pdf-menu-costing-you-customers",
+    "what-should-a-pub-website-cost",
+    "pub-near-me-local-seo-guide",
+  ],
+  sibling: {
+    question: "Running an inn or small hotel?",
+    text: "Rooms, tables and the bar on one site, without anyone getting lost.",
+    link: {
+      href: "/services/web-development/hotel-website-design",
+      label: "Inn & small hotel website design",
+    },
+  },
+  image: {
+    src: "/images/pub-front.jpg",
+    alt: "The brick front of a traditional pub with hanging flower baskets and a sign reading Food Served Daily, Beer Garden, Fine Selection of Ales",
+  },
+};
+
+export const hotelWebsiteDesign: LandingPage = {
+  slug: "hotel-website-design",
+  indexable: true,
+  h1: "Inn & Small Hotel Website Design",
+  metaTitle: "Inn & Small Hotel Website Design | Pubs with Rooms | BEVV",
+  metaDescription:
+    "Websites for inns, pubs with rooms and small hotels: direct room bookings, dining and drinks in one place, and AI search that recommends your stay.",
+  serviceType: "Hotel website design",
+  hook: "Websites for inns, pubs with rooms and small hotels that want more direct bookings, a dining room that's as full as the bedrooms, and a stay people can find in Google and AI search.",
+  cta: { href: healthCheckHref, label: "Book a free 30-minute health check" },
+  intro: [
+    "An inn sells a pint, a Sunday lunch and a night's sleep, often to the same person. That makes the website harder than it looks. Drinkers want the hours and what's on. Diners want the menu and a table. Guests want the rooms, the price and the \"book now\" button. Put all three on one page and nobody finds what they came for.",
+    "BEVV builds websites for pubs, taprooms and breweries, and for the inns and small hotels that grew out of them. We design the site so each visitor gets to the right place in one click, and so your rooms are booked direct rather than through a travel site that takes a cut.",
+  ],
+  needs: {
+    title: "What an inn or small hotel website needs",
+    items: [
+      {
+        title: "Book Stay or Book Dine, from the first click",
+        text: "A clear split between rooms and tables, right at the top of every page, so nobody ends up in the wrong booking system. We connect your room booking engine and your table booking system, and load them so they don't slow the site down.",
+      },
+      {
+        title: "Rooms that sell themselves",
+        text: "A page for each room type with real photos, what's included, bed sizes, accessibility, whether dogs and children are welcome, and breakfast. Clear details mean fewer emails and more confident bookings.",
+      },
+      {
+        title: "A reason to book direct",
+        text: "Booking sites are useful for being found, but they charge commission on every stay. Your own website should give people a reason to book with you instead: the best rate, a perk like a drink on arrival or late checkout, and a booking process that's as easy as the big sites'.",
+      },
+      {
+        title: "The pub and the dining room",
+        text: "Opening hours, menus as web pages, events and Sunday lunch. Many of your diners are locals who'll never stay, and many of your guests choose you because of the food. The website should sell both.",
+      },
+      {
+        title: "What's nearby",
+        text: "Walks, attractions, events and how to get there. People book a place to stay and a reason to go, and these pages help you show up when they search for both.",
+      },
+      {
+        title: "Found in Google and AI search",
+        text: "People now ask ChatGPT and Google's AI for \"a dog-friendly pub with rooms in the Peak District\" or \"a cosy inn near Hay-on-Wye\". We add the right structured data (Hotel, BedAndBreakfast or LodgingBusiness alongside your pub listing) and write the details AI tools look for.",
+        link: {
+          href: "/services/geo-for-hospitality/ai-search-for-pubs",
+          label: "AI search for pubs, inns and breweries",
+        },
+      },
+    ],
+  },
+  build: {
+    title: "What we build",
+    bullets: [
+      { lead: "A custom design", text: "that feels like your inn, not a chain hotel template." },
+      { lead: "Room and table booking integration", text: "with the systems you already use." },
+      { lead: "Room pages, menus and events your team can update", text: "without a developer." },
+      { lead: "Structured data", text: "for your pub and your accommodation, kept in step with your pages." },
+      { lead: "A fast, mobile-first build,", text: "because most people plan a trip on their phone." },
+      { lead: "Local SEO and Google Business Profile setup", text: "for both the pub and the stay." },
+    ],
+  },
+  audience: {
+    title: "Who it's for",
+    bullets: [
+      { lead: "Inns and pubs with rooms,", text: "from three bedrooms to thirty." },
+      { lead: "Small and boutique hotels", text: "with a bar or restaurant at their heart." },
+      { lead: "B&Bs and restaurants with rooms", text: "that want more direct bookings." },
+      { lead: "Breweries and taprooms with accommodation,", text: "like a bunkhouse or brewery stay." },
+    ],
+  },
+  steps: [
+    { number: "01", title: "The first pint", text: "A free 30-minute call and a health check of your website, booking flow, Google profile and AI visibility." },
+    { number: "02", title: "The recipe", text: "A clear plan and quote, built around how you take room and table bookings." },
+    { number: "03", title: "The brew", text: "Design and build, with both booking routes set up properly." },
+    { number: "04", title: "On tap", text: "Launch, training, and ongoing marketing or AI search support if you want it." },
+  ],
+  faqs: [
+    {
+      question: "How much does a small hotel or inn website cost?",
+      answer:
+        "It depends on the number of rooms, booking integrations and features. As a rough guide, a custom site from a specialist costs a few thousand pounds, with more for complex builds. We give you a clear quote after a free health check.",
+    },
+    {
+      question: "Can you connect our room booking engine?",
+      answer:
+        "Yes. We work with the booking engine you already use, alongside your table booking system, and make sure both are easy to reach and quick to load.",
+    },
+    {
+      question: "How can an inn get more direct bookings?",
+      answer:
+        "Make booking direct as easy as on the big travel sites, give people a reason to book with you (a better rate or a perk), show clear room details and real photos, and make sure your own website shows up in Google and AI search.",
+    },
+    {
+      question: "Does AI search matter for hotels and inns?",
+      answer:
+        "Yes. More people ask AI tools where to stay, not just where to eat. Clear details about your rooms on your own website, consistent listings and the right structured data help AI tools describe and recommend your inn accurately.",
+    },
+    {
+      question: "Do you work with hotels without a pub?",
+      answer:
+        "Our sweet spot is inns, pubs with rooms and small hotels with a bar or restaurant. If that sounds like you, we'd love to chat.",
+    },
+  ],
+  closing: {
+    title: "Ready for more direct bookings?",
+    text: "Start with a free 30-minute health check. The first pint's on us.",
+    cta: { href: healthCheckHref, label: "Get in touch" },
+    ...bellAndBearOutro,
+  },
+  furtherReading: [
+    "what-should-a-pub-website-cost",
+    "pub-near-me-local-seo-guide",
+    "will-chatgpt-recommend-your-pub",
+  ],
+  sibling: {
+    question: "Food-led pub or restaurant?",
+    text: "Menus that work on a phone and a booking button that's always in reach.",
+    link: {
+      href: "/services/web-development/restaurant-website-design",
+      label: "Gastropub & restaurant website design",
+    },
+  },
+  image: {
+    src: "/images/pub-front.jpg",
+    alt: "The brick front of a traditional pub with hanging flower baskets and a sign reading Food Served Daily, Beer Garden, Fine Selection of Ales",
+  },
+};
+
+export const landingPages: LandingPage[] = [
+  pubWebsiteDesign,
+  breweryWebsiteDesign,
+  restaurantWebsiteDesign,
+  hotelWebsiteDesign,
+];

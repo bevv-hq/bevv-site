@@ -3,6 +3,7 @@ import { Bebas_Neue, Inter } from "next/font/google";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { services } from "@/lib/services";
+import { landingPages } from "@/lib/landing-pages";
 import { Analytics } from "@vercel/analytics/next";
 import JsonLd from "@/components/JsonLd";
 import { organizationJsonLd } from "@/lib/jsonld";
@@ -45,6 +46,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           serviceLinks={services.map((service) => ({
             href: `/services/${service.slug}`,
             label: service.title,
+            children:
+              service.slug === "web-development"
+                ? landingPages
+                    .filter((page) => page.indexable)
+                    .map((page) => ({
+                      href: `/services/web-development/${page.slug}`,
+                      label: page.h1,
+                    }))
+                : undefined,
           }))}
         />
         <main className="flex-1">{children}</main>

@@ -1,9 +1,13 @@
+import LinkedParagraphs from "@/components/LinkedParagraphs";
+
 type FAQItemProps = {
   question: string;
   answer: string;
+  // Phrases inside the answer that link out
+  links?: { phrase: string; href: string }[];
 };
 
-export default function FAQItem({ question, answer }: FAQItemProps) {
+export default function FAQItem({ question, answer, links }: FAQItemProps) {
   return (
     <details className="group border-b border-line py-5 first:border-t">
       <summary className="flex cursor-pointer list-none items-center justify-between gap-6 font-display text-2xl tracking-wide text-ink marker:content-none">
@@ -12,7 +16,9 @@ export default function FAQItem({ question, answer }: FAQItemProps) {
           +
         </span>
       </summary>
-      <p className="mt-3 max-w-2xl text-muted">{answer}</p>
+      <div className="mt-3 max-w-2xl text-muted">
+        <LinkedParagraphs paragraphs={[answer]} links={links} />
+      </div>
     </details>
   );
 }

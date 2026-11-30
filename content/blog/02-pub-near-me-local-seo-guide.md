@@ -1,7 +1,7 @@
 ---
 title: "\"Pub Near Me\": A Local SEO Guide for Independent Pubs"
 slug: pub-near-me-local-seo-guide
-meta_title: "\"Pub Near Me\": Local SEO for Independent Pubs & Taprooms | BEVV"
+meta_title: "Pub Near Me: Local SEO for Independent Pubs | BEVV"
 meta_description: "How to show up when someone searches \"pub near me\". A practical local SEO guide for UK pubs, taprooms and breweries, with no jargon and no fluff."
 target_keyword: local seo for pubs
 date: "2026-10-09"

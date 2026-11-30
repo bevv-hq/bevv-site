@@ -28,6 +28,8 @@ export type Service = {
   metaTitle?: string;
   metaDescription?: string;
   faqs?: ServiceFaq[];
+  // H2 shown above the intro paragraphs
+  introHeading?: string;
   // Visible H1 when it should differ from the service title
   h1?: string;
   // Phrases in contentIntro that link out (first match only)

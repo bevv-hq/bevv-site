@@ -20,7 +20,7 @@ const featuredProjects = projects.slice(0, 3);
 const latestPosts = getAllPosts().slice(0, 3);
 
 export const metadata = pageMetadata({
-  title: "Websites, Marketing & AI Search for Breweries and Pubs | BEVV",
+  title: "Websites, Marketing & AI Search for Pubs & Breweries | BEVV",
   description:
     "Custom websites, digital marketing and AI search for breweries, taprooms and pubs. Premium work at a fair price. The first pint's on us.",
   path: "/",

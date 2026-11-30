@@ -1,8 +1,8 @@
 ---
 title: "Squarespace, Wix or Custom? When a DIY Pub Website Stops Being a Bargain"
 slug: squarespace-wix-or-custom-pub-website
-meta_title: "Squarespace vs Wix vs Custom Website for Pubs & Breweries | BEVV"
-meta_description: "Is a DIY website builder good enough for your pub or brewery? An honest look at Squarespace, Wix and custom builds, and the point where DIY stops saving you money."
+meta_title: "Squarespace vs Wix vs Custom for Pubs & Breweries | BEVV"
+meta_description: "Is a DIY website builder good enough for your pub or brewery? An honest look at Squarespace, Wix and custom builds, and when DIY stops saving money."
 target_keyword: squarespace vs wix for pubs
 date: "2026-10-09"
 ---

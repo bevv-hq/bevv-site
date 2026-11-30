@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = {
   ...pageMetadata({
-    title: "Blog: Website & Marketing Advice for Pubs and Breweries | BEVV",
+    title: "Blog: Website & Marketing Advice for Pubs | BEVV",
     description:
       "Practical, no-jargon advice on websites, local SEO and AI search for pubs, taprooms and breweries.",
     path: "/blog",

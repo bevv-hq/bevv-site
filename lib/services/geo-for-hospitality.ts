@@ -3,9 +3,9 @@ import type { Service } from "./types";
 export const geoForHospitality: Service = {
   slug: "geo-for-hospitality",
   title: "GEO for Hospitality",
-  metaTitle: "GEO for Hospitality | AI Search Optimisation for Breweries & Pubs",
+  metaTitle: "AI SEO & GEO for Hospitality | Pubs, Inns & Breweries | BEVV",
   metaDescription:
-    "Generative Engine Optimisation for breweries, taprooms and pubs. Get recommended by ChatGPT, Perplexity, Gemini and Google AI Overviews when people ask where to drink.",
+    "AI SEO and GEO for pubs, inns, taprooms and breweries. Get recommended by ChatGPT, Perplexity, Gemini and Google AI Overviews when people ask where to go.",
   shortDescription:
     "Generative Engine Optimisation, built specifically for breweries, taprooms and pubs.",
   longDescription:
@@ -47,9 +47,14 @@ export const geoForHospitality: Service = {
       },
     ],
     outro: "That's GEO for hotels and inns, built for independent venues rather than chains.",
+    link: {
+      href: "/services/web-development/hotel-website-design",
+      label: "Need a new website for your inn? See inn & small hotel website design",
+    },
   },
   caseStudy: true,
-  contentIntro: ["People have stopped scrolling Google for somewhere to drink. They're asking ChatGPT, Perplexity and Google's AI Overviews, and those tools don't give ten blue links. They give a shortlist. GEO for Hospitality (Generative Engine Optimisation) makes sure your brewery, taproom or pub is on it.", "We look at how AI search sees you today, then fix the gaps in your content, listings, structured data and reputation so they have every reason to recommend you. The result is more of the right people asking the right question and hearing your name in the answer."],
+  introHeading: "AI SEO for pubs, inns and breweries",
+  contentIntro: ["People have stopped scrolling Google for somewhere to drink. They're asking ChatGPT, Perplexity and Google's AI Overviews, and those tools don't give ten blue links. They give a shortlist. GEO for Hospitality (Generative Engine Optimisation) makes sure your brewery, taproom or pub is on it. GEO, sometimes called AI SEO, is how you get your venue recommended by ChatGPT, Gemini, Perplexity and Google's AI.", "We look at how AI search sees you today, then fix the gaps in your content, listings, structured data and reputation so they have every reason to recommend you. The result is more of the right people asking the right question and hearing your name in the answer."],
   contentSpecialist: { title: "AI Search Specialists for the Drinks Trade", paragraphs: ["Most GEO advice is written for software companies and online shops. Recommending a pub is a completely different question. People ask AI for things like \"a proper cask pub near the station\", \"a taproom that's good with kids\" or \"somewhere with live music on a Saturday\", and the tools answer based on very specific details about your venue.", "We specialise in exactly that. We make sure every detail about you is clear, consistent and trusted across the web, from your own site to Google, TripAdvisor, Untappd and local guides. We won't promise you a guaranteed ChatGPT mention, because nobody honestly can. What we will do is make you as easy as possible to recommend, then track how that changes over time."] },
   contentOfferings: { title: "GEO Services We Offer", description: "Whether you want to know what AI is saying about you or make sure it starts saying more, here's how we get you into the answer." },
   subServices: [
@@ -108,6 +113,11 @@ export const geoForHospitality: Service = {
       question: "What is GEO?",
       answer:
         "GEO stands for Generative Engine Optimisation. Where SEO helps you rank in traditional search results, GEO helps you get mentioned and recommended in AI-generated answers from tools like ChatGPT, Perplexity, Gemini and Google AI Overviews.",
+    },
+    {
+      question: "What is AI SEO?",
+      answer:
+        "AI SEO, also called GEO (generative engine optimisation), is the work of making your business easy for AI tools like ChatGPT, Gemini and Google's AI Overviews to understand, trust and recommend. For pubs, inns and breweries, that means clear facts on your website, consistent listings, reviews and structured data.",
     },
     {
       question: "Is GEO different from SEO?",

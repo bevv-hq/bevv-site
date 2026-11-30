@@ -1,7 +1,7 @@
 ---
 title: "Selling Beer Online in the UK: What Your Webshop Needs"
 slug: selling-beer-online-uk-webshop
-meta_title: "Selling Beer Online in the UK: A Brewery Webshop Checklist | BEVV"
+meta_title: "Selling Beer Online in the UK: Webshop Checklist | BEVV"
 meta_description: "Licences, age verification, Challenge 25, shipping glass and mixed cases. A practical checklist for UK breweries and pubs selling beer online."
 target_keyword: selling beer online uk
 date: "2026-10-09"

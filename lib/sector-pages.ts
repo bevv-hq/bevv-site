@@ -49,7 +49,7 @@ export const pubMarketing: SectorPage = {
   ctaLabel: "Book a free 30-minute health check",
   intro: [
     "Most marketing agencies treat a pub like any other small business. Same plan, same jargon, same report full of numbers that don't mean anything behind the bar.",
-    "BEVV is a pub marketing agency that only works with pubs, taprooms and breweries. We know your busiest days are bank holidays, that the weather can make or break a weekend, and that the person reading our reports is usually also changing a barrel. So we keep it practical: get you found, get you booked, and bring people back.",
+    "BEVV is a pub marketing agency: a hospitality digital marketing agency that only works with the drinks and food trade, from pubs and taprooms to breweries. We know your busiest days are bank holidays, that the weather can make or break a weekend, and that the person reading our reports is usually also changing a barrel. So we keep it practical: get you found, get you booked, and bring people back.",
     "Every month, someone in your area types \"pub near me\" into their phone. Across the UK, Google Keyword Planner puts that search at between 1 and 10 million times a month. Pub marketing is about making sure your pub is the one they find, and the one they choose.",
   ],
   sections: [
@@ -59,7 +59,7 @@ export const pubMarketing: SectorPage = {
       items: [
         {
           title: "Local SEO and Google Business Profile",
-          text: "For most pubs, the Google Business Profile does more work than the website. We set it up properly and keep it working: categories, attributes, hours, special hours, photos, weekly updates, and replies to reviews. Then we make sure your website backs it up, so you show up when people search for a pub, a Sunday roast or a beer garden nearby.",
+          text: "For most pubs, the Google Business Profile does more work than the website. We set it up properly and keep it working: categories, attributes, hours, special hours, photos, weekly updates, and replies to reviews. Then we make sure your website backs it up, so you show up when people search for a pub, a Sunday roast or a beer garden nearby. It's hospitality SEO that starts with your Google profile.",
           link: {
             href: "/blog/pub-near-me-local-seo-guide",
             label: "\"Pub near me\": a local SEO guide for independent pubs",
@@ -215,7 +215,7 @@ export const aiSearchForPubs: SectorPage = {
   ctaLabel: "Get a free AI visibility check",
   intro: [
     "Search used to mean ten blue links. Now more people ask ChatGPT, Gemini, Perplexity or Google's AI Overviews a straight question, like \"a proper cask pub near Bath station\", \"a dog-friendly pub with rooms in the Cotswolds\" or \"a taproom that's good with kids\". They get back a shortlist of two or three places, not a page of results.",
-    "Being on that shortlist is what GEO (generative engine optimisation) is about. It's the AI-era version of SEO, and for pubs it comes down to one thing: making it easy for AI tools to understand, trust and recommend you.",
+    "Being on that shortlist is what GEO (generative engine optimisation) is about. It's the AI-era version of SEO, and for pubs it comes down to one thing: making it easy for AI tools to understand, trust and recommend you. This is what's often called GEO or AI SEO.",
     "BEVV does GEO for pubs, inns, taprooms and breweries, and nothing else.",
   ],
   sections: [
@@ -306,6 +306,10 @@ export const aiSearchForPubs: SectorPage = {
       ],
       outro:
         "That's GEO for hotels and inns, built for independent venues rather than chains.",
+      link: {
+      href: "/services/web-development/hotel-website-design",
+      label: "Need a new website for your inn? See inn & small hotel website design",
+    },
     },
     {
       title: "Who it's for",

@@ -6,7 +6,7 @@ import ProjectCard from "@/components/ProjectCard";
 import { projects } from "@/lib/projects";
 
 export const metadata = pageMetadata({
-  title: "Our Work | Websites & Marketing for Breweries and Pubs | BEVV",
+  title: "Our Work | Websites for Pubs & Breweries | BEVV",
   description:
     "BEVV is new and the first batch is in the tank. We're looking for a few breweries, taprooms and pubs to become our founding partners.",
   path: "/work",

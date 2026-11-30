@@ -9,10 +9,12 @@ import FAQItem from "@/components/FAQItem";
 import FurtherReading from "@/components/FurtherReading";
 import JsonLd from "@/components/JsonLd";
 import LandingItemList from "@/components/LandingItemList";
+import LinkedParagraphs from "@/components/LinkedParagraphs";
+import SectionContent from "@/components/SectionContent";
 import { breadcrumbJsonLd, faqJsonLd, organizationId } from "@/lib/jsonld";
 import { landingPages } from "@/lib/landing-pages";
 import { pageMetadata, siteUrl } from "@/lib/seo";
-import { steps } from "@/lib/steps";
+import { steps as sharedSteps } from "@/lib/steps";
 
 const linkClass =
   "font-sans text-sm font-semibold uppercase tracking-wide text-ink underline decoration-accent underline-offset-4 transition-colors hover:text-accent";
@@ -51,6 +53,8 @@ export default async function LandingPage({
   if (!page) notFound();
 
   const path = `/services/web-development/${page.slug}`;
+  const steps = page.steps ?? sharedSteps;
+  const cta = page.cta ?? { href: "/contact", label: "Start with a free chat" };
 
   return (
     <>
@@ -62,7 +66,7 @@ export default async function LandingPage({
           name: page.h1,
           url: `${siteUrl}${path}`,
           description: page.metaDescription,
-          serviceType: page.h1,
+          serviceType: page.serviceType ?? page.h1,
           provider: { "@id": organizationId },
           areaServed: { "@type": "Country", name: "United Kingdom" },
         }}
@@ -84,12 +88,16 @@ export default async function LandingPage({
             <h1 className="font-display text-[min(120px,max(9vw,min(18vw,4.5rem)))] leading-[0.85] tracking-wide text-ink">
               {page.h1}
             </h1>
-            <p className="mt-6 max-w-xl font-display text-3xl leading-tight tracking-wide text-ink sm:text-4xl">
+            <p
+              className={`mt-6 max-w-xl font-display leading-tight tracking-wide text-ink ${
+                page.hook.length > 130 ? "text-2xl sm:text-3xl" : "text-3xl sm:text-4xl"
+              }`}
+            >
               {page.hook}
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
-              <Button href="/contact" size="sm" sizeSm="md">
-                Start with a free chat
+              <Button href={cta.href} size="sm" sizeSm="md">
+                {cta.label}
               </Button>
               <Button href="/services/web-development" variant="secondary" size="sm" sizeSm="md">
                 All web development
@@ -113,23 +121,39 @@ export default async function LandingPage({
             <h2 className="font-display text-4xl tracking-wide text-ink md:text-5xl">
               {page.needs.title}
             </h2>
-            <p className="mt-5 text-muted">{page.needs.intro}</p>
+            {page.needs.intro && <p className="mt-5 text-muted">{page.needs.intro}</p>}
           </div>
           <LandingItemList items={page.needs.items} />
         </Container>
       </section>
 
-      <section className="border-t border-line bg-paper">
-        <Container className="grid grid-cols-1 gap-10 py-20 lg:grid-cols-[3fr_7fr] lg:gap-16">
-          <div>
-            <h2 className="font-display text-4xl tracking-wide text-ink md:text-5xl">
-              {page.build.title}
-            </h2>
-            <p className="mt-5 text-muted">{page.build.intro}</p>
-          </div>
-          <LandingItemList items={page.build.items} />
-        </Container>
-      </section>
+      {page.audience ? (
+        // With an audience list, the two sit side by side in one section
+        <section className="border-t border-line bg-paper">
+          <Container className="grid grid-cols-1 gap-16 py-20 lg:grid-cols-2">
+            {[page.build, page.audience].map((column) => (
+              <div key={column.title}>
+                <h2 className="mb-8 font-display text-4xl tracking-wide text-ink md:text-5xl">
+                  {column.title}
+                </h2>
+                <SectionContent bullets={column.bullets} />
+              </div>
+            ))}
+          </Container>
+        </section>
+      ) : (
+        <section className="border-t border-line bg-paper">
+          <Container className="grid grid-cols-1 gap-10 py-20 lg:grid-cols-[3fr_7fr] lg:gap-16">
+            <div>
+              <h2 className="font-display text-4xl tracking-wide text-ink md:text-5xl">
+                {page.build.title}
+              </h2>
+              {page.build.intro && <p className="mt-5 text-muted">{page.build.intro}</p>}
+            </div>
+            <SectionContent items={page.build.items} bullets={page.build.bullets} />
+          </Container>
+        </section>
+      )}
 
       {page.platforms && (
         <section className="border-t border-line bg-mist">
@@ -153,12 +177,14 @@ export default async function LandingPage({
         </section>
       )}
 
-      <CaseStudyBlock
-        text={page.proof.text}
-        points={page.proof.points}
-        note={page.proof.note}
-        showScreenshot
-      />
+      {page.proof && (
+        <CaseStudyBlock
+          text={page.proof.text}
+          points={page.proof.points}
+          note={page.proof.note}
+          showScreenshot
+        />
+      )}
 
       <section className="bg-ink">
         <Container className="py-20 lg:py-28">
@@ -178,26 +204,57 @@ export default async function LandingPage({
       </section>
 
       <section className="border-t border-line bg-paper">
-        <Container className="grid grid-cols-1 gap-10 py-20 lg:grid-cols-[40fr_60fr] lg:gap-16">
-          <div>
-            <h2 className="font-display text-4xl tracking-wide text-ink md:text-5xl">
-              {page.pricing.title}
-            </h2>
-            <div className="mt-6 space-y-5 text-muted">
-              {page.pricing.paragraphs.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-              <Link href={page.pricing.link.href} className={`${linkClass} inline-block`}>
-                {page.pricing.link.label} &rarr;
-              </Link>
+        <Container
+          className={`grid grid-cols-1 gap-10 py-20 lg:gap-16 ${
+            page.pricing || page.closing ? "lg:grid-cols-[40fr_60fr]" : ""
+          }`}
+        >
+          {page.pricing && (
+            <div>
+              <h2 className="font-display text-4xl tracking-wide text-ink md:text-5xl">
+                {page.pricing.title}
+              </h2>
+              <div className="mt-6 space-y-5 text-muted">
+                {page.pricing.paragraphs.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+                <Link href={page.pricing.link.href} className={`${linkClass} inline-block`}>
+                  {page.pricing.link.label} &rarr;
+                </Link>
+              </div>
             </div>
-          </div>
+          )}
+          {page.closing && (
+            // Sits beside the FAQs on desktop and follows them on mobile
+            <div className="order-last flex flex-col items-start gap-6 lg:order-first">
+              <h2 className="font-display text-4xl tracking-wide text-ink md:text-5xl">
+                {page.closing.title}
+              </h2>
+              <p className="text-lg font-semibold text-ink">{page.closing.text}</p>
+              <Button href={page.closing.cta.href} size="sm" sizeSm="md">
+                {page.closing.cta.label}
+              </Button>
+              {page.closing.outro && (
+                <div className="text-muted">
+                  <LinkedParagraphs
+                    paragraphs={[page.closing.outro]}
+                    links={page.closing.outroLinks}
+                  />
+                </div>
+              )}
+            </div>
+          )}
           <div>
             <h2 className="mb-6 font-display text-4xl tracking-wide text-ink">
               {page.h1} FAQs
             </h2>
             {page.faqs.map((faq) => (
-              <FAQItem key={faq.question} question={faq.question} answer={faq.answer} />
+              <FAQItem
+                key={faq.question}
+                question={faq.question}
+                answer={faq.answer}
+                links={faq.links}
+              />
             ))}
           </div>
         </Container>
@@ -207,6 +264,18 @@ export default async function LandingPage({
         <Container className="grid grid-cols-1 gap-16 py-20 lg:grid-cols-2 lg:items-center lg:gap-24">
           <div>
             <FurtherReading slugs={page.furtherReading} bare />
+            {page.alsoSee && (
+              <ul className="mt-8 space-y-3">
+                {page.alsoSee.map((item) => (
+                  <li key={item.link.href} className="text-muted">
+                    {item.question}{" "}
+                    <Link href={item.link.href} className={linkClass}>
+                      {item.link.label} &rarr;
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
           <div className="relative mb-16 lg:mb-0">
             <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-ink lg:aspect-[4/3]">
