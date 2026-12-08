@@ -1,15 +1,30 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Button from "@/components/Button";
 
 const inputClasses =
   "w-full rounded-lg border border-line bg-paper px-4 py-3 text-ink placeholder:text-muted focus:border-accent focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
+const enquiryPrompts: Record<string, string> = {
+  "website-score":
+    "Please score my pub's website against the 100-pub study. Our website is: ",
+};
+
 export default function ContactForm() {
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const messageRef = useRef<HTMLTextAreaElement>(null);
+
+  // Links like /contact?enquiry=website-score pre-fill the message
+  useEffect(() => {
+    const enquiry = new URLSearchParams(window.location.search).get("enquiry");
+    const prompt = enquiry ? enquiryPrompts[enquiry] : undefined;
+    if (prompt && messageRef.current && !messageRef.current.value) {
+      messageRef.current.value = prompt;
+    }
+  }, []);
 
   if (submitted) {
     return (
@@ -89,6 +104,7 @@ export default function ContactForm() {
         <textarea
           id="message"
           name="message"
+          ref={messageRef}
           rows={5}
           required
           className={inputClasses}

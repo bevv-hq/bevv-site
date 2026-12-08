@@ -2,6 +2,7 @@ import Link from "next/link";
 import SectionHeading from "./SectionHeading";
 import Button from "./Button";
 import FooterNotes from "./FooterNotes";
+import FooterCta from "./FooterCta";
 import { services } from "@/lib/services";
 import { FaEnvelope, FaFacebookF, FaInstagram, FaLinkedinIn, FaWhatsapp } from "react-icons/fa6";
 
@@ -33,6 +34,7 @@ const ctaSheen =
 export default function Footer() {
   return (
     <>
+      <FooterCta>
       <section className="bg-accent">
         <div className="flex flex-col items-start gap-6 py-15 px-6 2xl:px-16">
           <SectionHeading tone="light">Fancy a pint of this?</SectionHeading>
@@ -50,6 +52,7 @@ export default function Footer() {
           </Button>
         </div>
       </section>
+      </FooterCta>
 
       <footer className="bg-ink">
         <div className="flex flex-col gap-6 px-6 py-10 sm:flex-row sm:items-center sm:justify-between 2xl:px-16">

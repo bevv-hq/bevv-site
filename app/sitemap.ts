@@ -17,6 +17,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       .filter((page) => page.indexable)
       .map((page) => `/services/web-development/${page.slug}`),
     ...sectorPages.filter((page) => page.indexable).map(sectorPagePath),
+    // The pub website study is under press embargo until 9am, 25 Jan 2027.
+    ...(Date.now() >= Date.parse("2027-01-25T09:00:00Z") ? ["/pub-website-study"] : []),
     "/about",
     "/work",
     ...projects.map((project) => `/work/${project.slug}`),
