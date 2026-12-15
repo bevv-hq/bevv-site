@@ -4,7 +4,7 @@
 export const staticPageDates: Record<string, string> = {
   "": "2026-11-24",
   "/services": "2026-11-24",
-  "/services/web-development": "2026-11-30",
+  "/services/web-development": "2026-12-15",
   "/services/digital-marketing": "2026-11-25",
   "/services/digital-marketing/pub-marketing": "2026-11-30",
   "/services/geo-for-hospitality": "2026-11-30",

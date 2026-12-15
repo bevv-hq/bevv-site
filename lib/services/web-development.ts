@@ -3,10 +3,10 @@ import type { Service } from "./types";
 export const webDevelopment: Service = {
   slug: "web-development",
   title: "Web Development",
-  h1: "Pub & Brewery Website Design",
-  metaTitle: "Pub & Brewery Website Design | BEVV",
+  h1: "Hospitality Website Design",
+  metaTitle: "Hospitality Website Design | BEVV",
   metaDescription:
-    "Pub and brewery website design from people who know the trade. Custom WordPress, Shopify and headless sites with tap lists, bookings and webshops.",
+    "Hospitality website design from people who know the trade. Custom WordPress, Shopify and headless sites for pubs, breweries, taprooms and inns.",
   shortDescription:
     "Fast, custom-built websites for breweries, taprooms and pubs - made to get people through the door, not just look nice on a laptop.",
   longDescription:
@@ -14,7 +14,7 @@ export const webDevelopment: Service = {
   image: "/images/opt-1.png",
   hook: "Your website is often the first pint someone has with you.",
   contentIntro: ["Hospitality website design for pubs, taprooms, breweries, gastropubs and inns, built around how your customers actually find you, book and buy. We design and build custom websites that tell your story, load in a flash and make it dead easy to check what's pouring, book a table or order a mixed case. We don't start from a template or a theme. Every site is built around your venue, your customers and the way your trade actually works.", "Whether you need a brand new site, a rebuild of one that's past its best, or a shop for your beer club, we build it properly on WordPress, Shopify, headless or fully custom. Every site is mobile-first, SEO-ready from day one and backed by support that doesn't vanish after launch. It's premium work at a price that won't make you choke on your pint."],
-  contentSpecialist: { title: "Pub and Brewery Web Design Specialists", paragraphs: ["We don't build websites for dentists, accountants and the odd pub. We build them for breweries, taprooms and pubs, and nobody else. Web design for pubs is a different job to a taproom website, and we know both. That means we already know what your customers are looking for: tap lists, opening hours, events, bookings, directions and a reason to pick you over the place down the road.", "We're fluent in the tools your trade runs on, from Untappd and booking platforms to EPOS and beer club subscriptions, and we connect them so your website keeps up with your cellar. You get a site that looks the part, works on a phone with one bar of signal in a beer garden, and actually fills seats. We also build for distilleries and cider makers."] },
+  contentSpecialist: { title: "Hospitality Web Design Specialists", paragraphs: ["We don't build websites for dentists, accountants and the odd pub. We build them for breweries, taprooms and pubs, and nobody else. Web design for pubs is a different job to a taproom website, and we know both. That means we already know what your customers are looking for: tap lists, opening hours, events, bookings, directions and a reason to pick you over the place down the road.", "We're fluent in the tools your trade runs on, from Untappd and booking platforms to EPOS and beer club subscriptions, and we connect them so your website keeps up with your cellar. You get a site that looks the part, works on a phone with one bar of signal in a beer garden, and actually fills seats. We also build for distilleries and cider makers."] },
   contentOfferings: { title: "Web Development Services We Offer", description: "Whether you need a site that tells your story, takes bookings or sells beer while you sleep, here's everything we can build for you." },
   subServices: [
     {
@@ -134,6 +134,13 @@ export const webDevelopment: Service = {
     "what-is-a-headless-website-brewery",
     "selling-beer-online-uk-webshop",
     "pdf-menu-costing-you-customers",
+  ],
+  // Send pub and brewery searches to the dedicated pages, not this hub
+  introLinks: [
+    { phrase: "pubs", href: "/services/web-development/pub-website-design" },
+    { phrase: "breweries", href: "/services/web-development/brewery-website-design" },
+    { phrase: "gastropubs", href: "/services/web-development/restaurant-website-design" },
+    { phrase: "inns", href: "/services/web-development/hotel-website-design" },
   ],
   landingLinks: [
     { question: "Building for a pub?", href: "/services/web-development/pub-website-design", label: "Pub website design" },

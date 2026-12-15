@@ -7,6 +7,7 @@ export const socialProfiles = [
   "https://www.linkedin.com/company/bevv",
   "https://www.instagram.com/bevv.agency",
   "https://clutch.co/profile/bevv",
+  "https://maps.google.com/?cid=1620119892657810252",
 ];
 export const founderName = "Joe Shipton";
 export const founderLinkedIn = "https://www.linkedin.com/in/joe-shipton/";
