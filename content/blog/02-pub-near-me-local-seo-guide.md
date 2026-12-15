@@ -5,11 +5,14 @@ meta_title: "Pub Near Me: Local SEO for Independent Pubs | BEVV"
 meta_description: "How to show up when someone searches \"pub near me\". A practical local SEO guide for UK pubs, taprooms and breweries, with no jargon and no fluff."
 target_keyword: local seo for pubs
 date: "2026-10-09"
+updated: "2026-12-15"
 ---
 
 # "Pub Near Me": A Local SEO Guide for Independent Pubs
 
 Somewhere near you, right now, someone's standing on a pavement with their phone out, typing "pub near me". Maybe they're visiting for the weekend. Maybe they've just moved in round the corner. Maybe their usual's shut for a refit.
+
+They're not alone. Across the UK, people search "pub near me" between 1 and 10 million times a month (Google Keyword Planner).
 
 Whether they end up at your bar or the chain pub across the road comes down to something called [local SEO](/services/digital-marketing). It sounds technical. It mostly isn't. Here's how it works and what you can do about it this week.
 
